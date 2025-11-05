@@ -52,3 +52,31 @@ You can create a new IAM policy with these permissions and attach it to the Lamb
 ```
 
 Attach this policy to the role associated with your Lambda function.
+
+## Generating a C4 Diagram in Lucidchart
+
+This project also includes a script to convert the JSON output into a CSV file that can be imported into Lucidchart to generate a C4-style diagram.
+
+### Prerequisites
+
+*   Python 3.x
+*   The JSON output from the `aws_resource_lister.py` script saved as `resources.json`.
+
+### Steps
+
+1.  **Generate the JSON Output:**
+    *   Run the `aws_resource_lister.py` script locally or from the Lambda function.
+    *   Save the JSON output to a file named `resources.json`.
+
+2.  **Convert JSON to CSV:**
+    *   Run the `json_to_lucid_csv.py` script:
+        ```bash
+        python json_to_lucid_csv.py
+        ```
+    *   This will generate a file named `aws_resources.csv`.
+
+3.  **Import into Lucidchart:**
+    *   Open a new Lucidchart document.
+    *   Click **File** > **Import Data** > **Process Diagram**.
+    *   Click **Import Your Data** and select the `aws_resources.csv` file.
+    *   Lucidchart will automatically generate a diagram based on the data in the CSV file.
